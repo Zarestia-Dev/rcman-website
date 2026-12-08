@@ -1,0 +1,231 @@
+@use '@angular/material' as mat;
+
+@font-face {
+  font-family: Geist;
+  src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Geist;
+  src: url('@fontsource-variable/geist/files/geist-latin-ext-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-02BA;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-ext-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-02BA;
+}
+
+html {
+  color-scheme: light dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+
+  --sans: Geist, var(--locale-font, system-ui), sans-serif;
+  --mono: 'Geist Mono', var(--locale-font, ui-monospace), monospace;
+  --page: light-dark(#f5f7f4, #141918);
+  --section: light-dark(#edf2ee, #191f1d);
+  --surface: light-dark(#f9fbf8, #202825);
+  --surface-active: light-dark(#e0ebe4, #2a3932);
+  --ink: light-dark(#17231e, #eaf3ed);
+  --muted: light-dark(#465b51, #a5b8ad);
+  --soft: light-dark(#53685e, #a0b3a8);
+  --line: light-dark(#cbd8cf, #37473e);
+  --accent: light-dark(#235e4b, #abe9ce);
+  --button: light-dark(#215c49, #a5ebcd);
+  --button-ink: light-dark(#fff, #142920);
+  --focus: light-dark(#28775b, #b0ffd9);
+  --radius: 9px;
+
+  @include mat.theme((
+    color: mat.$spring-green-palette,
+    typography: (plain-family: var(--sans), brand-family: var(--sans)),
+    density: 0,
+  ));
+
+  @include mat.button-overrides((
+    filled-container-color: var(--button),
+    filled-label-text-color: var(--button-ink),
+    filled-state-layer-color: var(--button-ink),
+    filled-container-shape: var(--radius),
+    outlined-container-shape: var(--radius),
+    outlined-outline-color: transparent,
+    outlined-label-text-color: var(--ink),
+    outlined-state-layer-color: var(--accent),
+    text-container-shape: var(--radius),
+    text-label-text-color: var(--muted),
+    text-state-layer-color: var(--accent),
+  ));
+
+  @include mat.icon-button-overrides((
+    container-shape: var(--radius),
+    icon-color: var(--muted),
+    state-layer-color: var(--accent),
+  ));
+
+  @include mat.menu-overrides((
+    container-color: var(--surface),
+    container-shape: var(--radius),
+    item-label-text-color: var(--ink),
+    item-hover-state-layer-color: var(--surface-active),
+    item-focus-state-layer-color: var(--surface-active),
+  ));
+
+  @include mat.expansion-overrides((
+    container-background-color: var(--surface),
+    container-elevation-shadow: 0 0 0 1px var(--line),
+    container-shape: var(--radius),
+    container-text-color: var(--muted),
+    header-description-color: var(--muted),
+    header-hover-state-layer-color: var(--surface-active),
+    header-focus-state-layer-color: var(--surface-active),
+    header-indicator-color: var(--accent),
+  ));
+}
+
+html[data-theme='light'] { color-scheme: light; }
+html[data-theme='dark'] { color-scheme: dark; }
+
+:lang(zh-Hans) { --locale-font: 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+:lang(ja) { --locale-font: 'Noto Sans CJK JP', 'Hiragino Sans', 'Yu Gothic', sans-serif; }
+
+html:is(:lang(ja), :lang(zh-Hans)) {
+  --headline-tracking: -.02em;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+code, pre { font-family: var(--mono); }
+::selection { background: var(--button); color: var(--button-ink); }
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.mat-mdc-outlined-button:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.mat-mdc-menu-panel {
+  box-shadow: 0 0 0 1px var(--line), 0 12px 36px #06130b26;
+}
+
+.preference-menu-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 130px;
+
+  rcman-icon { color: var(--accent); font-size: 17px; }
+  [lang] { font-family: Geist, var(--locale-font, system-ui), sans-serif; }
+  .preference-check { margin-left: auto; }
+}
+
+.code-window .line-text {
+  .hljs-keyword { color: light-dark(#60458c, #c9baf3); }
+  .hljs-string, .hljs-number { color: light-dark(#24634d, #a8e9c6); }
+  .hljs-title, .hljs-type, .hljs-built_in { color: light-dark(#245982, #a8d5fa); }
+  .hljs-meta, .hljs-comment { color: light-dark(#4f6559, #a0b8a9); }
+}
+
+.changelog-content {
+  max-width: 88ch;
+  padding-top: 4px;
+  overflow-wrap: anywhere;
+
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+
+  h3, h4, h5, h6 {
+    margin: 24px 0 6px;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 650;
+  }
+
+  ul, ol { margin: 0 0 16px; padding-inline-start: 21px; }
+  li + li { margin-top: 6px; }
+  li::marker, a { color: var(--accent); }
+  a { text-underline-offset: 3px; }
+  code { color: var(--ink); font-size: .88em; }
+  pre, table { max-width: 100%; overflow-x: auto; }
+  table { display: block; }
+  img { max-width: 100%; height: auto; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-pending {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  .reveal-pending:focus-within,
+  .reveal-visible:focus-within {
+    animation-duration: 0s;
+    animation-delay: 0s;
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-visible {
+    animation: enter .68s var(--reveal-delay, 0s) cubic-bezier(.2, .65, .28, 1) both;
+  }
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .mat-mdc-outlined-button:not(:disabled) { outline: 1px solid ButtonText; }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "rcman-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build"
+  },
+  "dependencies": {
+    "@angular/cdk": "~22.3.2",
+    "@angular/common": "~22.3.2",
+    "@angular/compiler": "~22.3.2",
+    "@angular/core": "~22.3.2",
+    "@angular/forms": "~22.3.2",
+    "@angular/material": "~22.3.2",
+    "@angular/platform-browser": "~22.3.2",
+    "@fontsource-variable/geist": "^5.2.7",
+    "@fontsource-variable/geist-mono": "^5.2.7",
+    "highlight.js": "^11.12.0",
+    "marked": "^18.4.1",
+    "rxjs": "~7.8.2",
+    "smol-toml": "^1.9.1",
+    "tslib": "^2.9.1"
+  },
+  "devDependencies": {
+    "@angular/build": "~22.3.0",
+    "@angular/cli": "~22.3.0",
+    "@angular/compiler-cli": "~22.3.2",
+    "typescript": "~6.0.3"
+  }
+}

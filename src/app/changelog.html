@@ -1,0 +1,27 @@
+@let text = t();
+
+@if (releases.isLoading()) {
+  <p class="changelog-status" role="status">{{ text.releasesLoading }}</p>
+} @else if (releases.hasValue() && releases.value().length) {
+  @if (language.current() !== 'en') {
+    <p class="upstream-note">{{ text.upstreamNotes }}</p>
+  }
+  <mat-accordion rcmanReveal>
+    @for (release of releases.value(); track release.version; let newest = $first) {
+      <mat-expansion-panel [expanded]="newest">
+        <mat-expansion-panel-header>
+          <mat-panel-title>v{{ release.version }}</mat-panel-title>
+          <mat-panel-description>
+            <time [attr.datetime]="release.date">{{ release.date }}</time>
+          </mat-panel-description>
+        </mat-expansion-panel-header>
+
+        <ng-template matExpansionPanelContent>
+          <div class="changelog-content" lang="en" [innerHTML]="release.html"></div>
+        </ng-template>
+      </mat-expansion-panel>
+    }
+  </mat-accordion>
+} @else {
+  <p class="changelog-status" role="status">{{ text.releasesUnavailable }}</p>
+}

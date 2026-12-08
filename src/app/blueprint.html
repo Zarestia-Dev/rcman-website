@@ -1,0 +1,61 @@
+@let text = t();
+
+<figure class="board">
+  <figcaption class="board-header">
+    <span><rcman-icon name="layers" /> {{ text.flowHeading }}</span>
+    <button class="flow-control" mat-icon-button type="button"
+            [attr.aria-label]="paused() ? text.resumeFlow : text.pauseFlow"
+            (click)="togglePlayback()">
+      <rcman-icon matButtonIcon [name]="paused() ? 'play' : 'pause'" />
+    </button>
+  </figcaption>
+
+  <div #schematic class="schematic" [attr.aria-label]="text.flowDescription" role="img">
+    <div aria-hidden="true">
+      <span class="axis axis-in">{{ text.input }}</span>
+      <span class="axis axis-out">{{ text.outputs }}</span>
+
+      <span class="trace trace-input"></span>
+      <span class="trace trace-center"></span>
+      <span class="trace trace-spine"></span>
+      <span class="trace trace-top"></span>
+      <span class="trace trace-bottom"></span>
+      <span class="junction"></span>
+      <span class="packet packet-input"></span>
+      <span class="packet packet-bus"></span>
+      <span class="packet packet-rise"></span>
+      <span class="packet packet-drop"></span>
+      <span class="packet packet-storage"></span>
+      <span class="packet packet-secrets"></span>
+      <span class="packet packet-backup"></span>
+
+      <div class="node source">
+        <rcman-icon name="file" />
+        <div><strong>{{ text.schema }}</strong><small>settings.rs</small></div>
+      </div>
+
+      <div class="engine">
+        <img src="rcman.svg" alt="" width="27" height="27">
+        <strong>rcman</strong>
+      </div>
+
+      <div class="node output output-top">
+        <rcman-icon name="database" />
+        <div><strong>{{ text.storage }}</strong><small>JSON · SQLite</small></div>
+      </div>
+      <div class="node output output-center">
+        <rcman-icon name="lock" />
+        <div><strong>{{ text.secrets }}</strong><small>{{ text.keychain }}</small></div>
+      </div>
+      <div class="node output output-bottom">
+        <rcman-icon name="archive" />
+        <div><strong>{{ text.backups }}</strong><small>{{ text.encryptedZip }}</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="board-footer">
+    <span><span class="legend-dot"></span> {{ text.appData }}</span>
+    <span>{{ text.schemaToStorage }}</span>
+  </div>
+</figure>

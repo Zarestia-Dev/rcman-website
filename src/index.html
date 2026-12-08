@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>rcman :R: Rust Config Manager</title>
+    <base href="./">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Type-safe application settings, profiles, credential storage, and portable backups for Rust. Open source under the MIT license.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="rcman :R: Rust Config Manager">
+    <meta property="og:description" content="Type-safe application settings, profiles, credential storage, and portable backups for Rust.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7f4">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141918">
+    <link rel="icon" type="image/svg+xml" href="rcman.svg">
+    <script>
+      try {
+        const theme = localStorage.getItem('rcman-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <rcman-root></rcman-root>
+    <noscript>This site requires JavaScript. <a href="https://docs.rs/rcman">Read the rcman API documentation.</a></noscript>
+  </body>
+</html>

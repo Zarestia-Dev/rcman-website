@@ -1,0 +1,28 @@
+:host { display: block; }
+
+mat-accordion { display: block; }
+
+.upstream-note {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+mat-panel-title {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-weight: 620;
+}
+
+mat-panel-description {
+  justify-content: flex-end;
+  font: 400 .8125rem/1.4 var(--mono);
+}
+
+.changelog-status {
+  margin: 0;
+  padding: 19px 24px;
+  color: var(--muted);
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--line);
+}
