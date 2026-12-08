@@ -16,10 +16,11 @@
             "tsConfig": "tsconfig.json",
             "assets": [{ "glob": "**/*", "input": "public" }],
             "styles": ["src/styles.scss"],
-            "outputPath": "dist/rcman-website"
+            "outputPath": "dist/rcman-website",
           },
           "configurations": {
             "production": {
+              "baseHref": "/zarestia/rcman/",
               "outputHashing": "all",
               "budgets": [
                 { "type": "initial", "maximumWarning": "450kb", "maximumError": "650kb" },
